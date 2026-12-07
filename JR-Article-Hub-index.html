@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9dc4b">
+<title>JR Article Hub — Doodletopia of Ideas</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka:wght@400;500;600;700&display=swap');
+:root{--yellow:#f9dc4b;--olive:#81883b;--sky:#c8d8f1;--grass:#d5e29a;--ink:#283b78;--dark:#29345f;--paper:#fffef7;--muted:#65708c;--line:#e6e2c9;--pink:#f4d9df}
+*{box-sizing:border-box}body{margin:0;background:var(--yellow);color:#26304f;font-family:Nunito,system-ui,sans-serif}
+button,input,select,textarea{font:inherit}a{color:#334b91}
+.shell{max-width:1120px;margin:24px auto;background:var(--paper);border:1px solid #78803b;box-shadow:0 7px 25px #6d632022;overflow:hidden}
+.ticker{height:23px;background:#83883c;color:#fff7ce;font-size:9px;letter-spacing:.04em;display:flex;align-items:center;justify-content:space-around;white-space:nowrap;overflow:hidden}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5.5%;gap:20px;background:#fffefb}
+.logo{font-family:Fredoka,sans-serif;font-size:28px;line-height:1;color:#7d8739;font-weight:700}.logo span{font-size:12px;display:block;letter-spacing:.06em}
+.navlinks{display:flex;gap:23px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.05em}.navlinks a{text-decoration:none;color:#2f3041}
+.navright{font-size:18px;letter-spacing:8px}
+.sky{position:relative;min-height:390px;background:#c8d8f1;overflow:hidden;text-align:center;padding:68px 18px 0}
+.sky:before{content:"";position:absolute;left:-2%;right:-2%;top:-22px;height:55px;background:#fffefb;border-radius:0 0 50% 50%}
+.cloud{position:absolute;background:#fffef5;width:125px;height:52px;border-radius:50%;filter:drop-shadow(0 1px 0 #d8d2b2)}
+.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}.cloud:before{width:60px;height:58px;left:22px;top:-21px}.cloud:after{width:60px;height:48px;right:13px;top:-12px}
+.c1{left:4%;top:70px}.c2{right:18%;top:36px;width:115px}.c3{right:-2%;top:180px;width:90px;height:40px}
+.sky h1{font:600 clamp(38px,6vw,64px)/1 Fredoka,sans-serif;color:#344c91;margin:36px 0 8px;position:relative;z-index:2}
+.subtitle{font:700 17px Fredoka,sans-serif;color:#344c91;transform:rotate(-2deg);position:relative;z-index:2}
+.hills{position:absolute;bottom:-4px;left:-3%;width:106%;height:145px;background:#d5e29a;border-radius:48% 52% 0 0/35% 30% 0 0;border-top:3px solid #a2ad54}
+.hills:before{content:"";position:absolute;width:60%;height:95px;left:-5%;top:16px;background:#d5e29a;border-top:2px solid #9ca94d;border-radius:50%}
+.hills:after{content:"";position:absolute;width:48%;height:120px;right:-5%;top:4px;background:#d5e29a;border-top:2px solid #9ca94d;border-radius:50%}
+.hill-deco{position:absolute;z-index:2;bottom:23px;font-size:36px}.mush{left:10%}.flower{right:12%}
+.searchbox{position:relative;z-index:4;max-width:670px;margin:30px auto 0;background:#fffef9;border:2px solid #8993a8;border-radius:13px;padding:7px;display:flex;box-shadow:0 4px 0 #8d9652}
+.searchbox input{border:0;outline:0;background:transparent;min-width:0;flex:1;padding:12px;color:#303d70}
+.searchbox button,.btn{border:0;border-radius:9px;background:#829044;color:#fff;font-weight:900;padding:11px 17px;cursor:pointer}
+.searchbox button:hover,.btn:hover{background:#697634}
+main{padding:36px 5.5% 55px;background:#d5e29a;position:relative}
+.welcome{text-align:center;max-width:700px;margin:0 auto 28px;position:relative;z-index:1}
+.welcome h2{font:600 27px Fredoka,sans-serif;color:#293b77;margin:0 0 5px}
+.welcome p{font-size:13px;line-height:1.65;margin:0;color:#465337}
+.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px auto}
+.chip{border:1px solid #a9b36b;background:#eff2d5;border-radius:30px;padding:8px 13px;color:#4a5834;font-size:12px;font-weight:800;cursor:pointer}
+.chip.active{background:#344b88;color:white;border-color:#344b88}
+.search-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.8fr);gap:22px;align-items:start}
+.panel{background:#fffef9;border:1px solid #e4e0c7;border-radius:13px;padding:18px;box-shadow:0 4px 0 #b8c47a}
+.panel h3{font:600 21px Fredoka,sans-serif;color:#334981;margin:0 0 5px}.muted{color:#747b65;font-size:12px}
+.result-tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.result-tools select,.result-tools input{border:1px solid #d9d9bd;background:white;border-radius:8px;padding:8px;color:#3d496c;font-size:12px}
+.results{display:grid;gap:10px}.result{border:1px solid #e8e4d2;border-radius:10px;padding:12px;background:#fff}.result h4{font:600 16px Fredoka,sans-serif;color:#334981;margin:0 0 4px}.result p{font-size:12px;color:#66705e;margin:4px 0 8px}.result small{font-size:10px;color:#8a866d}.result a{font-size:12px;font-weight:900}
+.quicklinks{display:grid;gap:9px;margin-top:12px}.quick{background:#f5f4df;border:1px solid #e6e1bf;border-radius:10px;padding:11px}.quick strong{display:block;font:600 15px Fredoka,sans-serif;color:#3b4d80}.quick span{display:block;font-size:11px;color:#70745c;margin:3px 0 5px}.quick a{font-size:11px;font-weight:900}
+#googleBox{margin-top:15px}.gcse-search{min-height:80px}
+.notes{margin-top:22px}.notes textarea{width:100%;min-height:115px;border:1px solid #dcd8bd;border-radius:9px;padding:11px;resize:vertical;background:#fff}.notes button{margin-top:8px}
+.idea-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}.idea{background:#fffef9;border:1px solid #e8e2c5;border-radius:12px;padding:14px}.idea b{font:600 15px Fredoka,sans-serif;color:#384d87}.idea p{font-size:12px;color:#69705a;margin:5px 0}
+footer{background:#fffefb;text-align:center;padding:20px;font-size:11px;color:#777b61;border-top:1px solid #e7e2cb}
+.notice{background:#fff7df;border-left:4px solid #d6ad42;padding:10px 12px;font-size:11px;color:#685b35;border-radius:7px;margin-top:12px}
+@media(max-width:760px){.shell{margin:0;border:0}.nav{height:auto;padding:18px 5%;flex-wrap:wrap}.navlinks{order:3;width:100%;justify-content:center;gap:12px;flex-wrap:wrap}.navright{display:none}.sky{min-height:350px;padding-top:52px}.search-layout{grid-template-columns:1fr}.idea-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.idea-grid{grid-template-columns:1fr}.searchbox{flex-direction:column}.searchbox button{width:100%}.sky h1{font-size:42px}.ticker{font-size:8px}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <div class="ticker">✿ &nbsp; FIND A LITTLE INSPIRATION &nbsp; ✿ &nbsp; GROW YOUR NEXT STORY &nbsp; ✿ &nbsp; JOURNALIST REPORTASE &nbsp; ✿ &nbsp; FIND A LITTLE INSPIRATION &nbsp; ✿</div>
+ <nav class="nav">
+  <div class="logo">jr!<span>ARTICLE HUB</span></div>
+  <div class="navlinks"><a href="#searchArea">SEARCH</a><a href="#themes">THEMES</a><a href="#sources">SOURCES</a><a href="#notes">MY NOTES</a></div>
+  <div class="navright">⌕ ♡</div>
+ </nav>
+ <section class="sky">
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <h1>Welcome to JR Storyland!</h1>
+  <div class="subtitle">let's find a story worth telling ✧</div>
+  <div class="searchbox" id="searchArea"><input id="q" placeholder="Cari topik artikel, misalnya: tren thrifting mahasiswa..." aria-label="Kata kunci pencarian"><button id="searchBtn">FIND MY STORY ↗</button></div>
+  <div class="hills"></div><div class="hill-deco mush">🍄</div><div class="hill-deco flower">🌼</div>
+ </section>
+ <main>
+  <div class="welcome"><h2>In the little garden of ideas...</h2><p>Temukan bahan bacaan untuk lima tema Journalist Reportase. Cari artikel dari web, telusuri sumber terpercaya, lalu kembangkan angle dan tulisanmu sendiri. Cerita yang baik dimulai dari rasa ingin tahu!</p></div>
+  <div class="controls" id="themes">
+   <button class="chip active" data-theme="Semua tema">All stories</button><button class="chip" data-theme="What's ON">What's ON</button><button class="chip" data-theme="Mojok Kampus">Mojok Kampus</button><button class="chip" data-theme="Nongkrong dan Kuliner">Nongkrong & Kuliner</button><button class="chip" data-theme="Pop-Culture">Pop-Culture</button><button class="chip" data-theme="Life Hacks & Rutinitas">Life Hacks</button>
+  </div>
+  <div class="search-layout">
+   <section class="panel">
+    <h3>✧ Your search results</h3><div class="muted">Hasil pencarian akan membuka sumber aslinya. Pilih jenis sumber agar pencarian lebih terarah.</div>
+    <div class="result-tools">
+     <select id="sourceType"><option value="web">Artikel & berita</option><option value="news">Berita terbaru</option><option value="academic">Jurnal / akademik</option><option value="data">Data & statistik</option></select>
+     <select id="scope"><option value="all">Semua sumber</option><option value="trusted">Media & lembaga pilihan</option></select>
+    </div>
+    <div id="results" class="results"><div class="result"><h4>Mulai dari sini ✧</h4><p>Pilih salah satu tema atau ketik kata kunci. Artikel dan bahan bacaan yang cocok akan ditampilkan di area ini.</p></div></div>
+    <div id="webSearch" class="panel" style="margin-top:14px;display:none">
+      <h3>✧ Artikel dari pencarian web</h3>
+      <p class="muted">Cari artikel dan referensi langsung dari Google Programmable Search Engine.</p>
+      <div id="cseResults"></div>
+    </div>
+    <div class="notice">Gunakan kolom pencarian untuk menemukan referensi, lalu buka sumber asli dan kembangkan angle tulisanmu sendiri.</div>
+   </section>
+   <aside>
+    <section class="panel" id="sources"><h3>Little reading corners</h3><div class="muted">Sumber bacaan yang bisa kamu telusuri.</div>
+     <div class="quicklinks">
+      <div class="quick"><strong>BPS Indonesia</strong><span>Data sosial, ekonomi, pendidikan, dan kependudukan.</span><a href="https://www.bps.go.id/" target="_blank" rel="noopener">Explore BPS ↗</a></div>
+      <div class="quick"><strong>ANTARA News</strong><span>Berita nasional dan daerah.</span><a href="https://www.antaranews.com/" target="_blank" rel="noopener">Explore ANTARA ↗</a></div>
+      <div class="quick"><strong>The Conversation</strong><span>Analisis berbasis riset dan keahlian akademisi.</span><a href="https://theconversation.com/id" target="_blank" rel="noopener">Explore articles ↗</a></div>
+      <div class="quick"><strong>Google Scholar</strong><span>Penelusuran publikasi dan jurnal ilmiah.</span><a href="https://scholar.google.com/" target="_blank" rel="noopener">Explore Scholar ↗</a></div>
+      <div class="quick"><strong>Google Trends</strong><span>Melihat topik yang sedang banyak dicari.</span><a href="https://trends.google.com/trends/" target="_blank" rel="noopener">Explore trends ↗</a></div>
+      <div class="quick"><strong>Kompas.com</strong><span>Berita dan isu aktual untuk dibandingkan dengan sumber lain.</span><a href="https://www.kompas.com/" target="_blank" rel="noopener">Explore Kompas ↗</a></div>
+     </div>
+    </section>
+</aside>
+  </div>
+  <section class="panel notes" id="notes"><h3>✧ Reading notes workspace</h3><p class="muted">Simpan catatan bacaan, fakta penting, ide angle, dan tautan sumber yang kamu temukan. Catatan dapat disalin untuk disimpan di dokumen pribadi.</p>
+   <textarea id="notesText" placeholder="Tulis catatanmu di sini: poin penting, data yang perlu dicek, kutipan singkat beserta sumber, dan ide angle JR..."></textarea>
+   <button class="btn" id="copyNotes">COPY MY NOTES</button>
+   <div class="notice">Catatan ini hanya berada di sesi browser saat ini. Simpan salinannya sebelum menutup halaman.</div>
+  </section>
+  <section class="idea-grid">
+   <div class="idea"><b>What's ON ✿</b><p>Event kampus, agenda mahasiswa, dan fenomena yang sedang ramai.</p></div>
+   <div class="idea"><b>Mojok Kampus ✿</b><p>Kebiasaan mahasiswa, dinamika perkuliahan, dan cerita organisasi.</p></div>
+   <div class="idea"><b>Nongkrong & Kuliner ✿</b><p>Coffee shop, kuliner murah, hidden gem, dan tempat nugas.</p></div>
+   <div class="idea"><b>Pop-Culture ✿</b><p>Film, series, musik, game, fashion, dan internet culture.</p></div>
+   <div class="idea"><b>Life Hacks & Rutinitas ✿</b><p>Tips waktu, produktivitas, belajar, hemat, dan manajemen tugas.</p></div>
+   <div class="idea"><b>JR writing reminder ✿</b><p>Topik adalah apa yang dibahas; angle adalah bagaimana JR membahasnya.</p></div>
+  </section>
+ </main>
+ <footer>JR ARTICLE HUB · JOURNALIST REPORTASE UMM FM · 2026/2027 · made for curious minds ✿</footer>
+</div>
+<script>
+const themeData = {
+"What's ON":[
+ ["Agenda kampus dan komunitas di Malang","Cari agenda acara mahasiswa, festival, pameran, seminar, dan kegiatan komunitas. Periksa tanggal, lokasi, biaya, serta penyelenggara.","https://www.google.com/search?q="+encodeURIComponent("event kampus Malang mahasiswa agenda")],
+ ["Tren dan fenomena mahasiswa","Telusuri fenomena yang sedang ramai dibicarakan mahasiswa dan cari konteks di balik tren tersebut.","https://www.google.com/search?q="+encodeURIComponent("tren mahasiswa Indonesia fenomena kampus")],
+ ["Agenda menarik untuk mahasiswa","Kumpulkan kegiatan yang punya nilai informasi dan manfaat bagi pembaca mahasiswa.","https://www.google.com/search?q="+encodeURIComponent("agenda kegiatan mahasiswa Malang")]],
+"Mojok Kampus":[
+ ["Kebiasaan mahasiswa","Cari cerita tentang kebiasaan belajar, kehidupan kos, pertemanan, dan keseharian mahasiswa.","https://www.google.com/search?q="+encodeURIComponent("kebiasaan mahasiswa kehidupan kampus Indonesia")],
+ ["Fenomena perkuliahan","Telusuri isu tugas, kelas, dosen, adaptasi kuliah, dan dinamika akademik dari beragam perspektif.","https://www.google.com/search?q="+encodeURIComponent("fenomena perkuliahan mahasiswa Indonesia")],
+ ["Kehidupan organisasi kampus","Cari cerita tentang organisasi, kepanitiaan, program kerja, dan pengalaman berorganisasi.","https://www.google.com/search?q="+encodeURIComponent("kehidupan organisasi mahasiswa kampus Indonesia")]],
+"Nongkrong dan Kuliner":[
+ ["Coffee shop untuk mahasiswa","Cari ulasan coffee shop, suasana, fasilitas, harga, dan kenyamanan untuk belajar atau berkumpul.","https://www.google.com/search?q="+encodeURIComponent("coffee shop Malang nyaman nugas mahasiswa")],
+ ["Kuliner murah dan hidden gem","Telusuri kuliner terjangkau dan tempat makan yang punya keunikan lokal. Verifikasi harga terbaru secara langsung.","https://www.google.com/search?q="+encodeURIComponent("kuliner murah hidden gem Malang mahasiswa")],
+ ["Tempat nugas dan nongkrong","Bandingkan tempat dari fasilitas, akses, suasana, jam operasional, dan kisaran harga.","https://www.google.com/search?q="+encodeURIComponent("tempat nugas nongkrong Malang")]],
+"Pop-Culture":[
+ ["Film dan series","Cari ulasan, tren tontonan, tema cerita, dan percakapan publik tentang film atau series.","https://www.google.com/search?q="+encodeURIComponent("tren film series populer Indonesia 2026")],
+ ["Musik dan budaya populer","Telusuri tren musik, konser, fandom, dan kebiasaan mendengarkan musik generasi muda.","https://www.google.com/search?q="+encodeURIComponent("tren musik generasi muda Indonesia")],
+ ["Fashion dan internet culture","Cari tren fashion, meme, istilah internet, serta pengaruh media sosial terhadap budaya anak muda.","https://www.google.com/search?q="+encodeURIComponent("tren fashion internet culture anak muda Indonesia")]],
+"Life Hacks & Rutinitas":[
+ ["Tips mengatur waktu","Cari metode pengelolaan waktu yang realistis untuk jadwal kuliah dan aktivitas organisasi.","https://www.google.com/search?q="+encodeURIComponent("tips manajemen waktu mahasiswa produktivitas")],
+ ["Produktivitas dan manajemen tugas","Telusuri teknik menyusun prioritas, memecah tugas, dan membangun kebiasaan belajar.","https://www.google.com/search?q="+encodeURIComponent("strategi manajemen tugas mahasiswa belajar")],
+ ["Tips hemat dan rutinitas mahasiswa","Cari strategi mengelola uang bulanan, kebutuhan kos, dan rutinitas harian mahasiswa.","https://www.google.com/search?q="+encodeURIComponent("tips hemat uang bulanan mahasiswa Indonesia")]]
+};
+let selectedTheme="Semua tema";
+const cxId="419edb51d49cc42b5";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderTheme(theme){
+ selectedTheme=theme;
+ document.querySelectorAll("[data-theme]").forEach(x=>x.classList.toggle("active",x.dataset.theme===theme));
+ const groups=theme==="Semua tema"?Object.entries(themeData):[[theme,themeData[theme]||[]]];
+ let cards=[];
+ groups.forEach(([t,items])=>items.forEach(([title,desc,url])=>cards.push(`<article class="result"><small>${esc(t)}</small><h4>${esc(title)}</h4><p>${esc(desc)}</p><a href="${url}" target="_blank" rel="noopener">TELUSURI REFERENSI ↗</a></article>`)));
+ $("results").innerHTML=cards.join("");
+}
+function addCSE(){
+ if(!cxId)return;
+ $("webSearch").style.display="block";
+ $("cseResults").innerHTML='<div class="gcse-search"></div>';
+ if(document.getElementById("cseScript"))document.getElementById("cseScript").remove();
+ const s=document.createElement("script");s.id="cseScript";s.async=true;s.src="https://cse.google.com/cse.js?cx="+encodeURIComponent(cxId);document.body.appendChild(s);
+}
+function runSearch(){
+ const q=$("q").value.trim();
+ if(!q){renderTheme(selectedTheme);return;}
+ const themeHint=selectedTheme==="Semua tema"?"":selectedTheme+" ";
+ const query=themeHint+q;
+ const urls={
+ web:"https://www.google.com/search?q="+encodeURIComponent(query),
+ news:"https://www.google.com/search?tbm=nws&q="+encodeURIComponent(query),
+ academic:"https://scholar.google.com/scholar?q="+encodeURIComponent(query),
+ data:"https://www.google.com/search?q="+encodeURIComponent(query+" data statistik laporan")
+ };
+ const type=$("sourceType").value, scope=$("scope").value;
+ let extra=scope==="trusted"?" site:antaranews.com OR site:kompas.com OR site:theconversation.com OR site:tempo.co OR site:tirto.id":"";
+ const finalQuery=query+(type==="academic"?" jurnal penelitian":type==="news"?" berita":type==="data"?" data statistik":"")+extra;
+ const url=type==="academic"?"https://scholar.google.com/scholar?q="+encodeURIComponent(finalQuery):type==="news"?"https://www.google.com/search?tbm=nws&q="+encodeURIComponent(finalQuery):"https://www.google.com/search?q="+encodeURIComponent(finalQuery);
+ $("results").innerHTML=`<article class="result"><small>HASIL PENCARIAN WEB</small><h4>${esc(q)}</h4><p>Pencarian bertema <b>${esc(selectedTheme)}</b>. ${cxId?"Hasil web dapat dimuat pada area pencarian di bawah.":"Sambil menunggu admin mengaktifkan mesin pencari terintegrasi, berikut tautan pencarian yang relevan."}</p>${!cxId?`<a href="${url}" target="_blank" rel="noopener">BUKA PENCARIAN DI TAB BARU ↗</a>`:""}</article>`;
+ if(cxId){
+   addCSE();
+   const searchBox=document.querySelector("input.gsc-input");
+   if(searchBox){searchBox.value=q;const btn=document.querySelector("button.gsc-search-button");if(btn)btn.click();}
+   else $("cseResults").insertAdjacentHTML("afterbegin",`<p class="muted">Masukkan kata kunci "${esc(q)}" pada kotak pencarian di bawah untuk melihat hasil di halaman ini.</p>`);
+ } else {
+   $("webSearch").style.display="none";
+ }
+}
+document.querySelectorAll("[data-theme]").forEach(b=>b.addEventListener("click",()=>{renderTheme(b.dataset.theme);$("q").value="";}));
+$("searchBtn").addEventListener("click",runSearch);
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter")runSearch()});
+addCSE();
+$("copyNotes").onclick=()=>{const text=$("notesText").value;if(navigator.clipboard&&text)navigator.clipboard.writeText(text).then(()=>alert("Catatan disalin."));else alert("Belum ada catatan untuk disalin.");};
+renderTheme("Semua tema");
+</script>
+</body></html>
