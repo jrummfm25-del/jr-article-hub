@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9dc4b">
+<title>JR Article Hub — Doodletopia of Ideas</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka:wght@400;500;600;700&display=swap');
+:root{--yellow:#f9dc4b;--olive:#81883b;--sky:#c8d8f1;--grass:#d5e29a;--ink:#283b78;--dark:#29345f;--paper:#fffef7;--muted:#65708c;--line:#e6e2c9;--pink:#f4d9df}
+*{box-sizing:border-box}body{margin:0;background:var(--yellow);color:#26304f;font-family:Nunito,system-ui,sans-serif}
+button,input,select,textarea{font:inherit}a{color:#334b91}
+.shell{max-width:1120px;margin:24px auto;background:var(--paper);border:1px solid #78803b;box-shadow:0 7px 25px #6d632022;overflow:hidden}
+.ticker{height:23px;background:#83883c;color:#fff7ce;font-size:9px;letter-spacing:.04em;display:flex;align-items:center;justify-content:space-around;white-space:nowrap;overflow:hidden}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5.5%;gap:20px;background:#fffefb}
+.logo{font-family:Fredoka,sans-serif;font-size:28px;line-height:1;color:#7d8739;font-weight:700}.logo span{font-size:12px;display:block;letter-spacing:.06em}
+.navlinks{display:flex;gap:23px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.05em}.navlinks a{text-decoration:none;color:#2f3041}
+.navright{font-size:18px;letter-spacing:8px}
+.sky{position:relative;min-height:390px;background:#c8d8f1;overflow:hidden;text-align:center;padding:68px 18px 0}
+.sky:before{content:"";position:absolute;left:-2%;right:-2%;top:-22px;height:55px;background:#fffefb;border-radius:0 0 50% 50%}
+.cloud{position:absolute;background:#fffef5;width:125px;height:52px;border-radius:50%;filter:drop-shadow(0 1px 0 #d8d2b2)}
+.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}.cloud:before{width:60px;height:58px;left:22px;top:-21px}.cloud:after{width:60px;height:48px;right:13px;top:-12px}
+.c1{left:4%;top:70px}.c2{right:18%;top:36px;width:115px}.c3{right:-2%;top:180px;width:90px;height:40px}
+.sky h1{font:600 clamp(38px,6vw,64px)/1 Fredoka,sans-serif;color:#344c91;margin:36px 0 8px;position:relative;z-index:2}
+.subtitle{font:700 17px Fredoka,sans-serif;color:#344c91;transform:rotate(-2deg);position:relative;z-index:2}
+.hills{position:absolute;bottom:-4px;left:-3%;width:106%;height:145px;background:#d5e29a;border-radius:48% 52% 0 0/35% 30% 0 0;border-top:3px solid #a2ad54}
+.hills:before{content:"";position:absolute;width:60%;height:95px;left:-5%;top:16px;background:#d5e29a;border-top:2px solid #9ca94d;border-radius:50%}
+.hills:after{content:"";position:absolute;width:48%;height:120px;right:-5%;top:4px;background:#d5e29a;border-top:2px solid #9ca94d;border-radius:50%}
+.hill-deco{position:absolute;z-index:2;bottom:23px;font-size:36px}.mush{left:10%}.flower{right:12%}
+.searchbox{position:relative;z-index:4;max-width:670px;margin:30px auto 0;background:#fffef9;border:2px solid #8993a8;border-radius:13px;padding:7px;display:flex;box-shadow:0 4px 0 #8d9652}
+.searchbox input{border:0;outline:0;background:transparent;min-width:0;flex:1;padding:12px;color:#303d70}
+.searchbox button,.btn{border:0;border-radius:9px;background:#829044;color:#fff;font-weight:900;padding:11px 17px;cursor:pointer}
+.searchbox button:hover,.btn:hover{background:#697634}
+main{padding:36px 5.5% 55px;background:#d5e29a;position:relative}
+.welcome{text-align:center;max-width:700px;margin:0 auto 28px;position:relative;z-index:1}
+.welcome h2{font:600 27px Fredoka,sans-serif;color:#293b77;margin:0 0 5px}
+.welcome p{font-size:13px;line-height:1.65;margin:0;color:#465337}
+.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px auto}
+.chip{border:1px solid #a9b36b;background:#eff2d5;border-radius:30px;padding:8px 13px;color:#4a5834;font-size:12px;font-weight:800;cursor:pointer}
+.chip.active{background:#344b88;color:white;border-color:#344b88}
+.search-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.8fr);gap:22px;align-items:start}
+.panel{background:#fffef9;border:1px solid #e4e0c7;border-radius:13px;padding:18px;box-shadow:0 4px 0 #b8c47a}
+.panel h3{font:600 21px Fredoka,sans-serif;color:#334981;margin:0 0 5px}.muted{color:#747b65;font-size:12px}
+.result-tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.result-tools select,.result-tools input{border:1px solid #d9d9bd;background:white;border-radius:8px;padding:8px;color:#3d496c;font-size:12px}
+.results{display:grid;gap:10px}.result{border:1px solid #e8e4d2;border-radius:10px;padding:12px;background:#fff}.result h4{font:600 16px Fredoka,sans-serif;color:#334981;margin:0 0 4px}.result p{font-size:12px;color:#66705e;margin:4px 0 8px}.result small{font-size:10px;color:#8a866d}.result a{font-size:12px;font-weight:900}
+.quicklinks{display:grid;gap:9px;margin-top:12px}.quick{background:#f5f4df;border:1px solid #e6e1bf;border-radius:10px;padding:11px}.quick strong{display:block;font:600 15px Fredoka,sans-serif;color:#3b4d80}.quick span{display:block;font-size:11px;color:#70745c;margin:3px 0 5px}.quick a{font-size:11px;font-weight:900}
+#googleBox{margin-top:15px}.gcse-search{min-height:80px}
+.notes{margin-top:22px}.notes textarea{width:100%;min-height:115px;border:1px solid #dcd8bd;border-radius:9px;padding:11px;resize:vertical;background:#fff}.notes button{margin-top:8px}
+.idea-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}.idea{background:#fffef9;border:1px solid #e8e2c5;border-radius:12px;padding:14px}.idea b{font:600 15px Fredoka,sans-serif;color:#384d87}.idea p{font-size:12px;color:#69705a;margin:5px 0}
+footer{background:#fffefb;text-align:center;padding:20px;font-size:11px;color:#777b61;border-top:1px solid #e7e2cb}
+.notice{background:#fff7df;border-left:4px solid #d6ad42;padding:10px 12px;font-size:11px;color:#685b35;border-radius:7px;margin-top:12px}
+
+/* JR Article Idea Generator */
+.generator{margin:0 auto 28px;max-width:900px;background:#fffef9;border:2px dashed #9aa65b;border-radius:16px;padding:20px;box-shadow:0 5px 0 #b8c47a}
+.generator-head{text-align:center;margin-bottom:16px}
+.generator-head h3{font:600 25px Fredoka,sans-serif;color:#334981;margin:0 0 5px}
+.generator-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.generator-controls select{min-width:220px;border:1px solid #d9d9bd;background:white;border-radius:9px;padding:11px;color:#3d496c}
+.generator-result{display:none;margin-top:16px;background:#f7f5e5;border:1px solid #e5dfbd;border-radius:12px;padding:17px}
+.generator-result h4{font:600 21px Fredoka,sans-serif;color:#334981;margin:5px 0 10px}
+.generator-result p{font-size:13px;line-height:1.6;color:#59634b;margin:6px 0}
+.generator-result .eyebrow{font-size:10px;font-weight:900;letter-spacing:.08em;color:#8a884e;text-transform:uppercase}
+.generator-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn.secondary{background:#e9edcf;color:#485633;border:1px solid #cbd39a}
+.generator-tip{font-size:11px;color:#747b65;text-align:center;margin-top:10px}
+@media(max-width:480px){.generator{padding:14px}.generator-controls select,.generator-controls button{width:100%}}
+
+@media(max-width:760px){.shell{margin:0;border:0}.nav{height:auto;padding:18px 5%;flex-wrap:wrap}.navlinks{order:3;width:100%;justify-content:center;gap:12px;flex-wrap:wrap}.navright{display:none}.sky{min-height:350px;padding-top:52px}.search-layout{grid-template-columns:1fr}.idea-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.idea-grid{grid-template-columns:1fr}.searchbox{flex-direction:column}.searchbox button{width:100%}.sky h1{font-size:42px}.ticker{font-size:8px}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <div class="ticker">✿ &nbsp; FIND A LITTLE INSPIRATION &nbsp; ✿ &nbsp; GROW YOUR NEXT STORY &nbsp; ✿ &nbsp; JOURNALIST REPORTASE &nbsp; ✿ &nbsp; FIND A LITTLE INSPIRATION &nbsp; ✿</div>
+ <nav class="nav">
+  <div class="logo">jr!<span>ARTICLE HUB</span></div>
+  <div class="navlinks"><a href="#searchArea">SEARCH</a><a href="#ideaGenerator">IDEA STUDIO</a><a href="#themes">THEMES</a><a href="#sources">SOURCES</a><a href="#notes">MY NOTES</a></div>
+  <div class="navright">⌕ ♡</div>
+ </nav>
+ <section class="sky">
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <h1>Welcome to JR Storyland!</h1>
+  <div class="subtitle">let's find a story worth telling ✧</div>
+  <div class="searchbox" id="searchArea"><input id="q" placeholder="Cari topik artikel, misalnya: tren thrifting mahasiswa..." aria-label="Kata kunci pencarian"><button id="searchBtn">FIND MY STORY ↗</button></div>
+  <div class="hills"></div><div class="hill-deco mush">🍄</div><div class="hill-deco flower">🌼</div>
+ </section>
+ <main>
+  <div class="welcome"><h2>In the little garden of ideas...</h2><p>Temukan bahan bacaan untuk lima tema Journalist Reportase. Cari artikel dari web, telusuri sumber terpercaya, lalu kembangkan angle dan tulisanmu sendiri. Cerita yang baik dimulai dari rasa ingin tahu!</p></div>
+  <section class="generator" id="ideaGenerator">
+   <div class="generator-head"><h3>✧ JR Article Idea Generator</h3><div class="muted">Cari inspirasi tulisan baru untuk lima rubrik Journalist Reportase.</div></div>
+   <div class="generator-controls">
+    <select id="ideaTheme" aria-label="Pilih tema artikel">
+     <option value="random">Acak semua tema</option>
+     <option value="What's ON">What's ON</option>
+     <option value="Pop-Culture">Pop-Culture</option>
+     <option value="Life Hacks & Rutinitas">Life Hacks & Rutinitas</option>
+     <option value="Mojok Kampus">Mojok Kampus</option>
+     <option value="Nongkrong dan Kuliner">Nongkrong & Kuliner</option>
+    </select>
+    <button class="btn" id="generateIdea">GENERATE IDE ✨</button>
+   </div>
+   <div class="generator-result" id="ideaResult" aria-live="polite">
+    <div class="eyebrow" id="ideaCategory"></div>
+    <h4 id="ideaTitle"></h4>
+    <p><b>Angle:</b> <span id="ideaAngle"></span></p>
+    <p><b>Gambaran isi:</b> <span id="ideaDescription"></span></p>
+    <p><b>Yang perlu digali:</b> <span id="ideaQuestions"></span></p>
+    <div class="generator-actions">
+     <button class="btn" id="copyIdea">COPY IDE</button>
+     <button class="btn secondary" id="anotherIdea">IDE LAINNYA ↻</button>
+    </div>
+   </div>
+   <div class="generator-tip">Tips: gunakan ide sebagai titik awal. Cek fakta, cari narasumber, dan kembangkan angle khas JR sebelum menulis.</div>
+  </section>
+
+  <div class="controls" id="themes">
+   <button class="chip active" data-theme="Semua tema">All stories</button><button class="chip" data-theme="What's ON">What's ON</button><button class="chip" data-theme="Mojok Kampus">Mojok Kampus</button><button class="chip" data-theme="Nongkrong dan Kuliner">Nongkrong & Kuliner</button><button class="chip" data-theme="Pop-Culture">Pop-Culture</button><button class="chip" data-theme="Life Hacks & Rutinitas">Life Hacks</button>
+  </div>
+  <div class="search-layout">
+   <section class="panel">
+    <h3>✧ Your search results</h3><div class="muted">Hasil pencarian akan membuka sumber aslinya. Pilih jenis sumber agar pencarian lebih terarah.</div>
+    <div class="result-tools">
+     <select id="sourceType"><option value="web">Artikel & berita</option><option value="news">Berita terbaru</option><option value="academic">Jurnal / akademik</option><option value="data">Data & statistik</option></select>
+     <select id="scope"><option value="all">Semua sumber</option><option value="trusted">Media & lembaga pilihan</option></select>
+    </div>
+    <div id="results" class="results"><div class="result"><h4>Mulai dari sini ✧</h4><p>Pilih salah satu tema atau ketik kata kunci. Artikel dan bahan bacaan yang cocok akan ditampilkan di area ini.</p></div></div>
+    <div id="webSearch" class="panel" style="margin-top:14px;display:none">
+      <h3>✧ Artikel dari pencarian web</h3>
+      <p class="muted">Cari artikel dan referensi langsung dari Google Programmable Search Engine.</p>
+      <div id="cseResults"></div>
+    </div>
+    <div class="notice">Gunakan kolom pencarian untuk menemukan referensi, lalu buka sumber asli dan kembangkan angle tulisanmu sendiri.</div>
+   </section>
+   <aside>
+    <section class="panel" id="sources"><h3>Little reading corners</h3><div class="muted">Sumber bacaan yang bisa kamu telusuri.</div>
+     <div class="quicklinks">
+      <div class="quick"><strong>BPS Indonesia</strong><span>Data sosial, ekonomi, pendidikan, dan kependudukan.</span><a href="https://www.bps.go.id/" target="_blank" rel="noopener">Explore BPS ↗</a></div>
+      <div class="quick"><strong>ANTARA News</strong><span>Berita nasional dan daerah.</span><a href="https://www.antaranews.com/" target="_blank" rel="noopener">Explore ANTARA ↗</a></div>
+      <div class="quick"><strong>The Conversation</strong><span>Analisis berbasis riset dan keahlian akademisi.</span><a href="https://theconversation.com/id" target="_blank" rel="noopener">Explore articles ↗</a></div>
+      <div class="quick"><strong>Google Scholar</strong><span>Penelusuran publikasi dan jurnal ilmiah.</span><a href="https://scholar.google.com/" target="_blank" rel="noopener">Explore Scholar ↗</a></div>
+      <div class="quick"><strong>Google Trends</strong><span>Melihat topik yang sedang banyak dicari.</span><a href="https://trends.google.com/trends/" target="_blank" rel="noopener">Explore trends ↗</a></div>
+      <div class="quick"><strong>Kompas.com</strong><span>Berita dan isu aktual untuk dibandingkan dengan sumber lain.</span><a href="https://www.kompas.com/" target="_blank" rel="noopener">Explore Kompas ↗</a></div>
+     </div>
+    </section>
+</aside>
+  </div>
+  <section class="panel notes" id="notes"><h3>✧ Reading notes workspace</h3><p class="muted">Simpan catatan bacaan, fakta penting, ide angle, dan tautan sumber yang kamu temukan. Catatan dapat disalin untuk disimpan di dokumen pribadi.</p>
+   <textarea id="notesText" placeholder="Tulis catatanmu di sini: poin penting, data yang perlu dicek, kutipan singkat beserta sumber, dan ide angle JR..."></textarea>
+   <button class="btn" id="copyNotes">COPY MY NOTES</button>
+   <div class="notice">Catatan ini hanya berada di sesi browser saat ini. Simpan salinannya sebelum menutup halaman.</div>
+  </section>
+  <section class="idea-grid">
+   <div class="idea"><b>What's ON ✿</b><p>Event kampus, agenda mahasiswa, dan fenomena yang sedang ramai.</p></div>
+   <div class="idea"><b>Mojok Kampus ✿</b><p>Kebiasaan mahasiswa, dinamika perkuliahan, dan cerita organisasi.</p></div>
+   <div class="idea"><b>Nongkrong & Kuliner ✿</b><p>Coffee shop, kuliner murah, hidden gem, dan tempat nugas.</p></div>
+   <div class="idea"><b>Pop-Culture ✿</b><p>Film, series, musik, game, fashion, dan internet culture.</p></div>
+   <div class="idea"><b>Life Hacks & Rutinitas ✿</b><p>Tips waktu, produktivitas, belajar, hemat, dan manajemen tugas.</p></div>
+   <div class="idea"><b>JR writing reminder ✿</b><p>Topik adalah apa yang dibahas; angle adalah bagaimana JR membahasnya.</p></div>
+  </section>
+ </main>
+ <footer>JR ARTICLE HUB · JOURNALIST REPORTASE UMM FM · 2026/2027 · made for curious minds ✿</footer>
+</div>
+<script>
+const themeData = {
+"What's ON":[
+ ["Agenda kampus dan komunitas di Malang","Cari agenda acara mahasiswa, festival, pameran, seminar, dan kegiatan komunitas. Periksa tanggal, lokasi, biaya, serta penyelenggara.","https://www.google.com/search?q="+encodeURIComponent("event kampus Malang mahasiswa agenda")],
+ ["Tren dan fenomena mahasiswa","Telusuri fenomena yang sedang ramai dibicarakan mahasiswa dan cari konteks di balik tren tersebut.","https://www.google.com/search?q="+encodeURIComponent("tren mahasiswa Indonesia fenomena kampus")],
+ ["Agenda menarik untuk mahasiswa","Kumpulkan kegiatan yang punya nilai informasi dan manfaat bagi pembaca mahasiswa.","https://www.google.com/search?q="+encodeURIComponent("agenda kegiatan mahasiswa Malang")]],
+"Mojok Kampus":[
+ ["Kebiasaan mahasiswa","Cari cerita tentang kebiasaan belajar, kehidupan kos, pertemanan, dan keseharian mahasiswa.","https://www.google.com/search?q="+encodeURIComponent("kebiasaan mahasiswa kehidupan kampus Indonesia")],
+ ["Fenomena perkuliahan","Telusuri isu tugas, kelas, dosen, adaptasi kuliah, dan dinamika akademik dari beragam perspektif.","https://www.google.com/search?q="+encodeURIComponent("fenomena perkuliahan mahasiswa Indonesia")],
+ ["Kehidupan organisasi kampus","Cari cerita tentang organisasi, kepanitiaan, program kerja, dan pengalaman berorganisasi.","https://www.google.com/search?q="+encodeURIComponent("kehidupan organisasi mahasiswa kampus Indonesia")]],
+"Nongkrong dan Kuliner":[
+ ["Coffee shop untuk mahasiswa","Cari ulasan coffee shop, suasana, fasilitas, harga, dan kenyamanan untuk belajar atau berkumpul.","https://www.google.com/search?q="+encodeURIComponent("coffee shop Malang nyaman nugas mahasiswa")],
+ ["Kuliner murah dan hidden gem","Telusuri kuliner terjangkau dan tempat makan yang punya keunikan lokal. Verifikasi harga terbaru secara langsung.","https://www.google.com/search?q="+encodeURIComponent("kuliner murah hidden gem Malang mahasiswa")],
+ ["Tempat nugas dan nongkrong","Bandingkan tempat dari fasilitas, akses, suasana, jam operasional, dan kisaran harga.","https://www.google.com/search?q="+encodeURIComponent("tempat nugas nongkrong Malang")]],
+"Pop-Culture":[
+ ["Film dan series","Cari ulasan, tren tontonan, tema cerita, dan percakapan publik tentang film atau series.","https://www.google.com/search?q="+encodeURIComponent("tren film series populer Indonesia 2026")],
+ ["Musik dan budaya populer","Telusuri tren musik, konser, fandom, dan kebiasaan mendengarkan musik generasi muda.","https://www.google.com/search?q="+encodeURIComponent("tren musik generasi muda Indonesia")],
+ ["Fashion dan internet culture","Cari tren fashion, meme, istilah internet, serta pengaruh media sosial terhadap budaya anak muda.","https://www.google.com/search?q="+encodeURIComponent("tren fashion internet culture anak muda Indonesia")]],
+"Life Hacks & Rutinitas":[
+ ["Tips mengatur waktu","Cari metode pengelolaan waktu yang realistis untuk jadwal kuliah dan aktivitas organisasi.","https://www.google.com/search?q="+encodeURIComponent("tips manajemen waktu mahasiswa produktivitas")],
+ ["Produktivitas dan manajemen tugas","Telusuri teknik menyusun prioritas, memecah tugas, dan membangun kebiasaan belajar.","https://www.google.com/search?q="+encodeURIComponent("strategi manajemen tugas mahasiswa belajar")],
+ ["Tips hemat dan rutinitas mahasiswa","Cari strategi mengelola uang bulanan, kebutuhan kos, dan rutinitas harian mahasiswa.","https://www.google.com/search?q="+encodeURIComponent("tips hemat uang bulanan mahasiswa Indonesia")]]
+};
+
+const ideaTitles = {
+"What's ON":["Kalender Event Kampus Bulan Ini: Mana yang Layak Masuk Wishlist?","Festival Mahasiswa sebagai Ruang Ekspresi Kreatif","Di Balik Layar Kepanitiaan Event Kampus","Seminar Gratis: Seberapa Besar Manfaatnya bagi Mahasiswa?","Pameran Karya Mahasiswa yang Menarik untuk Dikunjungi","Komunitas Lokal yang Membuka Ruang Berkarya bagi Anak Muda","Agenda Akhir Pekan di Malang dengan Budget Mahasiswa","Pasar Kreatif dan Produk Lokal yang Mulai Dilirik Anak Muda","Volunteer di Acara Publik: Pengalaman dan Pelajaran yang Didapat","Kompetisi Mahasiswa: Ajang Prestasi atau Sekadar Gengsi?","Acara Musik Lokal dan Perkembangan Skena Anak Muda","Ruang Diskusi Publik yang Membahas Isu Generasi Muda","Kegiatan Sosial Kampus yang Dampaknya Terasa di Masyarakat","Open Recruitment Komunitas: Apa yang Perlu Diketahui Calon Anggota?","Workshop Kreatif untuk Mahasiswa yang Ingin Menambah Skill","Event Ramah Lingkungan: Seberapa Hijau Pelaksanaannya?","Festival Kuliner Lokal sebagai Daya Tarik Kota","Agenda Seni dan Budaya yang Jarang Diketahui Mahasiswa","Perayaan Hari Besar yang Dikemas dengan Cara Kreatif","Job Fair Kampus: Persiapan agar Tidak Datang dengan Tangan Kosong","Talkshow Alumni: Cerita Karier yang Relevan bagi Mahasiswa","Komunitas Baca dan Lapak Buku di Sekitar Kampus","Tur Kota dan Wisata Sejarah untuk Mengenal Malang Lebih Dekat","Acara Amal: Mengukur Transparansi dan Dampak Penggalangan Dana","Ruang Aman dalam Event: Apakah Pengunjung Merasa Nyaman?","Event Inklusif: Aksesibilitas bagi Pengunjung Disabilitas","Pop-up Market dan Peluang bagi Brand Lokal","Kompetisi Olahraga Antarkampus yang Membangun Solidaritas","Pertunjukan Teater Kampus yang Patut Mendapat Panggung","Pemutaran Film dan Diskusi yang Mengajak Penonton Berpikir","Agenda Edukasi Finansial untuk Mahasiswa","Kelas Bahasa dan Pertukaran Budaya bagi Anak Muda","Program Magang dan Pelatihan yang Sedang Dibuka","Komunitas Fotografi yang Menjelajah Sudut Kota","Ruang Kreatif Bersama: Alternatif Tempat Berkegiatan","Car Free Day sebagai Ruang Aktivitas Warga","Perpustakaan dan Ruang Publik yang Mengadakan Kegiatan Menarik","Event Berbayar vs Gratis: Apa yang Didapat Pengunjung?","Strategi Promosi Event Kampus di Media Sosial","Pengalaman Pengunjung Pertama Kali Datang ke Event Lokal","Pedagang Kecil di Sekitar Lokasi Event dan Dampak Keramaian","Pengelolaan Sampah Setelah Acara Besar Berlangsung","Antrean dan Kepadatan: Tantangan Kenyamanan Pengunjung Event","Peran Sponsor dalam Menentukan Konsep Acara","Event Hybrid: Apakah Pengalaman Online dan Offline Setara?","Agenda Ramah Keluarga yang Juga Menarik bagi Mahasiswa","Festival Budaya sebagai Cara Merawat Tradisi Lokal","Program Pemerintah Daerah yang Menyasar Anak Muda","Acara Jejaring untuk Mahasiswa yang Ingin Membangun Relasi","Bagaimana Menilai Event yang Benar-Benar Bermanfaat?"],
+"Pop-Culture":["Mengapa Film Coming-of-Age Selalu Dekat dengan Cerita Anak Muda?","Tren Rewatch Film Lama di Tengah Banyaknya Rilisan Baru","Series Pendek dan Perubahan Kebiasaan Menonton","Soundtrack Film yang Justru Lebih Diingat daripada Ceritanya","Fenomena Fandom: Ketika Hobi Menjadi Identitas Komunitas","Budaya Fan Project dan Kreativitas Penggemar","Konser Musik: Pengalaman, Persiapan, dan Biaya di Baliknya","Musik Indie Lokal dan Cara Musisi Menemukan Pendengarnya","Playlist sebagai Cerminan Mood dan Identitas Anak Muda","Tren Comeback Lagu Lawas di Media Sosial","Challenge TikTok: Hiburan Kreatif atau Tekanan untuk Ikut Tren?","Meme sebagai Cara Anak Muda Mengomentari Isu Sosial","Bahasa Gaul Internet yang Berubah dari Waktu ke Waktu","Estetika Digital: Mengapa Feed Media Sosial Terlihat Seragam?","Thrifting dan Perubahan Makna Fashion Bekas","Tren Outfit Kampus: Ekspresi Diri atau Ikut Arus?","Budaya Sneaker dan Cerita di Balik Koleksi","Beauty Trend di Media Sosial dan Pengaruhnya pada Konsumen Muda","Influencer Mikro dan Kedekatan dengan Pengikut","Konten Review: Seberapa Besar Pengaruhnya pada Keputusan Membeli?","Adaptasi Novel ke Film: Apa yang Berubah dan Mengapa?","Film Horor Lokal dan Kedekatannya dengan Cerita Masyarakat","Representasi Kehidupan Mahasiswa dalam Film dan Series","Karakter Perempuan dalam Pop Culture Masa Kini","Representasi Kesehatan Mental dalam Cerita Populer","Game Cozy dan Daya Tariknya bagi Mahasiswa","Komunitas Game Lokal di Luar Kompetisi Esports","Cosplay sebagai Karya Kreatif dan Bentuk Ekspresi","Komik Digital dan Perubahan Cara Membaca Cerita","Webtoon Lokal yang Mengangkat Cerita Sehari-hari","Podcast sebagai Teman Perjalanan dan Belajar","Fenomena BookTok dan Kebiasaan Membaca Generasi Muda","Klub Buku Digital: Membaca Bersama di Era Media Sosial","Merchandise Idol dan Budaya Koleksi Penggemar","Etika Mengidolakan Figur Publik di Era Digital","Cancel Culture: Kritik Publik atau Penghakiman Massal?","Privasi Selebritas dan Batas Rasa Ingin Tahu Penggemar","Tren Nostalgia 2000-an dalam Fashion dan Musik","Reboot dan Remake: Mengapa Cerita Lama Kembali Diangkat?","Konten Nostalgia Masa Sekolah yang Viral","Budaya Spoiler dan Etika Membahas Film Baru","Rating dan Review Online: Seberapa Bisa Dipercaya?","Algoritma Media Sosial dan Selera Hiburan Kita","Konten Viral yang Berumur Singkat: Mengapa Cepat Dilupakan?","Kolaborasi Brand dengan Musisi dan Kreator Populer","Festival Jejepangan dan Pertumbuhan Komunitas Penggemar","Budaya Koleksi Photocard dan Nilai Emosionalnya","Fashion Karakter Fiksi yang Menginspirasi Gaya Sehari-hari","Musik sebagai Ruang Pelarian dari Rutinitas Kuliah","Apakah Tren Pop Culture Membentuk Cara Kita Melihat Dunia?"],
+"Life Hacks & Rutinitas":["Merancang Jadwal Mingguan yang Realistis untuk Mahasiswa","Teknik Menentukan Prioritas saat Tugas Datang Bersamaan","Rutinitas Pagi yang Tidak Harus Dimulai Sejak Subuh","Cara Membagi Waktu antara Kuliah, Organisasi, dan Istirahat","Metode Mencatat Kuliah: Manual, Digital, atau Kombinasi?","Strategi Menghadapi Deadline tanpa Mengorbankan Kualitas","Mengubah Tugas Besar Menjadi Langkah Kecil yang Terukur","Tips Menjaga Fokus saat Belajar di Tengah Distraksi Ponsel","Menata Ruang Kos agar Lebih Nyaman untuk Belajar","Meal Prep Sederhana untuk Anak Kos yang Sibuk","Menyusun Anggaran Bulanan dengan Uang Saku Terbatas","Membedakan Kebutuhan dan Keinginan saat Belanja Online","Trik Membandingkan Harga agar Belanja Lebih Bijak","Catatan Pengeluaran Harian: Kebiasaan Kecil yang Membantu","Menyiapkan Dana Darurat dalam Skala Mahasiswa","Berburu Promo tanpa Terjebak Belanja Impulsif","Transportasi Hemat dan Aman untuk Mobilitas Mahasiswa","Menjaga Barang Penting agar Tidak Tertinggal saat Beraktivitas","Rutinitas Membersihkan Kos yang Tidak Menguras Waktu","Mengatur Cucian dan Kebutuhan Harian agar Tidak Menumpuk","Tips Menjaga Konsistensi Olahraga di Tengah Jadwal Padat","Jalan Kaki sebagai Kebiasaan Sederhana dalam Rutinitas","Menemukan Waktu Istirahat di Tengah Aktivitas yang Padat","Digital Detox Ringan: Mengatur Waktu Layar secara Bertahap","Merapikan File Kuliah dan Dokumen Digital","Membuat Sistem Pengingat agar Tidak Lupa Tenggat","Belajar Kelompok yang Efektif tanpa Kehilangan Fokus","Menyiapkan Presentasi agar Lebih Terstruktur dan Percaya Diri","Tips Membaca Materi Kuliah yang Panjang secara Bertahap","Memulai Kebiasaan Membaca 10 Menit Sehari","Menghadapi Rasa Malas dengan Target Kecil","Menata To-do List agar Tidak Berubah Menjadi Sumber Stres","Menentukan Waktu Produktif Berdasarkan Ritme Diri","Mengelola Notifikasi agar Tidak Terus Terdistraksi","Menjaga Kerapian Tas dan Perlengkapan Kuliah","Tips Packing Praktis untuk Pulang Kampung Singkat","Menyusun Menu Mingguan yang Murah dan Tetap Bervariasi","Mengurangi Sampah Harian dari Kebiasaan Anak Kos","Menggunakan Barang Multifungsi untuk Ruang Kos Terbatas","Menjaga Keseimbangan Aktivitas Online dan Offline","Membuat Target Semester yang Terukur","Evaluasi Mingguan: Cara Sederhana Melihat Kemajuan Diri","Menyiapkan Hari Sibuk Sejak Malam Sebelumnya","Mengelola Waktu Luang agar Tidak Habis untuk Scroll","Strategi Mengatasi Tumpukan Bacaan dan Referensi","Menjaga Motivasi saat Hasil Belajar Belum Terlihat","Tips Beradaptasi dengan Jadwal Kuliah yang Berubah","Membangun Kebiasaan Menabung dari Nominal Kecil","Memilih Aplikasi Produktivitas yang Benar-Benar Dibutuhkan","Rutinitas Seimbang: Produktif tanpa Harus Selalu Sibuk"],
+"Mojok Kampus":["Mitos dan Realita Menjadi Mahasiswa Baru","Culture Shock Mahasiswa Rantau saat Pertama Tinggal di Kos","Kehidupan Anak Kos: Antara Kebebasan dan Tanggung Jawab","Titip Absen dan Dilema Integritas di Ruang Kelas","Budaya Datang Terlambat: Kebiasaan atau Masalah Sistemik?","Fenomena Kelas Kosong dan Cara Mahasiswa Mengisi Waktu","Grup Chat Kelas: Pusat Informasi atau Sumber Salah Paham?","Perjuangan Mencari Kelompok Tugas yang Cocok","Kerja Kelompok: Pembagian Tugas yang Adil atau Sekadar Formalitas?","Ketika Organisasi Kampus Bertabrakan dengan Akademik","Pengalaman Menjadi Panitia untuk Pertama Kalinya","Rapat Organisasi yang Panjang: Bagaimana Membuatnya Efektif?","Regenerasi Organisasi dan Tantangan Menjaga Tradisi","Menjadi Mahasiswa yang Aktif tanpa Harus Mengikuti Semua Kegiatan","Relasi Senior dan Junior: Mentoring atau Senioritas?","Peran Teman Sebaya dalam Membantu Adaptasi Kuliah","Persahabatan yang Terbentuk dari Tugas dan Kepanitiaan","Persaingan Nilai dan Tekanan untuk Selalu Berprestasi","Budaya Membandingkan IPK di Lingkungan Mahasiswa","Ketika Ekspektasi Jurusan Tidak Sesuai Realita Perkuliahan","Mahasiswa Pekerja: Mengatur Kuliah dan Tanggung Jawab Kerja","Mahasiswa yang Menjalani Kuliah Sambil Berwirausaha","Pengalaman Mengikuti Program Pertukaran atau Kampus Merdeka","Kesulitan Mengakses Informasi Beasiswa di Kampus","Fasilitas Kampus yang Paling Dibutuhkan Mahasiswa","Ruang Publik Kampus sebagai Tempat Belajar dan Beristirahat","Kantin Kampus: Lebih dari Sekadar Tempat Makan","Transportasi menuju Kampus dan Tantangan Mobilitas Mahasiswa","Parkir Kampus dan Pengalaman Pengguna Setiap Hari","Toilet dan Fasilitas Sanitasi: Hal Kecil yang Berpengaruh Besar","Akses Internet Kampus dan Kebutuhan Pembelajaran Digital","Perpustakaan Kampus di Tengah Kebiasaan Belajar Digital","Ruang Kreatif Mahasiswa yang Belum Banyak Diketahui","Suara Mahasiswa dalam Pengambilan Kebijakan Kampus","Saluran Aspirasi Mahasiswa: Apakah Mudah Diakses?","Pengalaman Mahasiswa Mengurus Administrasi Akademik","Transparansi Informasi Biaya dan Layanan Kampus","Kesetaraan Akses Kegiatan bagi Mahasiswa Disabilitas","Ruang Aman dan Penanganan Kekerasan di Lingkungan Kampus","Tekanan Sosial untuk Selalu Terlihat Produktif","Kesepian di Tengah Ramainya Kehidupan Kampus","Menjaga Pertemanan saat Kesibukan Kuliah Berbeda","Fenomena Mahasiswa Kupu-kupu dan Pilihan Gaya Berkuliah","Mahasiswa Kura-kura: Aktif Organisasi dan Tantangan Waktu","Budaya Nongkrong setelah Kelas sebagai Ruang Bertukar Cerita","Pengalaman Mengikuti UKM dan Menemukan Minat Baru","Peran Dosen Wali dalam Perjalanan Akademik Mahasiswa","Menjelang Skripsi: Cerita, Ekspektasi, dan Realita","Sidang Tugas Akhir dari Sudut Pandang Mahasiswa","Apa Arti Menjadi Mahasiswa di Tengah Perubahan Zaman?"],
+"Nongkrong dan Kuliner":["Tempat Nugas Nyaman di Malang: Apa yang Perlu Dicek Sebelum Datang?","Coffee Shop Ramah Kantong untuk Nongkrong Mahasiswa","Warung Makan Legendaris dan Cerita di Balik Bertahannya Usaha","Kuliner Malam yang Menjadi Favorit Anak Kos","Jajanan Tradisional yang Tetap Dicari Generasi Muda","Hidden Gem Kuliner di Sekitar Kampus","Menu Andalan dengan Harga Bersahabat: Ulasan dari Pengunjung","Tempat Sarapan Praktis untuk Mahasiswa dengan Jadwal Pagi","Kedai Kopi Kecil dan Cerita Pemiliknya Membangun Usaha","Perjalanan Bisnis Kuliner Rumahan hingga Punya Pelanggan Tetap","Street Food dan Daya Tarik Makan di Pinggir Jalan","Berburu Camilan Lokal untuk Teman Belajar","Tempat Nongkrong dengan Area Outdoor yang Menarik","Ruang Baca dan Kafe: Ketika Nongkrong Bertemu Literasi","Kafe dengan Konsep Unik: Apakah Pengalaman Sesuai Ekspektasi?","Tempat Makan yang Menyediakan Pilihan Menu Vegetarian","Pilihan Kuliner untuk Mahasiswa dengan Kebutuhan Makan Tertentu","Menu Musiman yang Muncul dan Menghilang dari Daftar Pesanan","Minuman Kekinian: Tren Rasa atau Strategi Pemasaran?","Perbandingan Kopi Susu di Beberapa Kedai Lokal","Jajanan Pasar dan Peluang Regenerasi Penjual Muda","Pasar Tradisional sebagai Destinasi Wisata Kuliner","Food Court Kampus: Variasi Menu dan Kisaran Harga","Kantin Kampus vs Warung Sekitar: Mana Lebih Ramah Kantong?","Tempat Makan dengan Porsi Berbagi untuk Nongkrong Rame-rame","Rekomendasi Kuliner untuk Pendatang Baru di Malang","Tempat Nongkrong yang Mudah Diakses Transportasi Umum","Fasilitas Colokan dan Wi-Fi: Seberapa Penting bagi Pengunjung?","Etika Nugas di Kafe: Nyaman bagi Pengunjung dan Pemilik Usaha","Jam Ramai Kafe dan Pengaruhnya terhadap Pengalaman Pengunjung","Musik, Pencahayaan, dan Suasana yang Membuat Betah di Kafe","Desain Interior Kafe Lokal yang Punya Cerita","Tempat Nongkrong Outdoor saat Cuaca Cerah","Pilihan Tempat Berkumpul untuk Komunitas dan Diskusi","Usaha Kuliner Keluarga yang Bertahan Lintas Generasi","Strategi Promosi Warung Lokal melalui Media Sosial","Peran Ulasan Online dalam Memilih Tempat Makan","Food Vlogger Lokal dan Pengaruhnya terhadap Kunjungan","Menu Viral yang Dicoba: Apakah Rasanya Sesuai Hype?","Pengalaman Mencoba Kuliner dari Rekomendasi Warga Lokal","Makanan Khas Malang dan Cerita Asal-usulnya","Oleh-oleh Kuliner Lokal yang Cocok untuk Dibawa Pulang","Pilihan Makan Hemat untuk Tanggal Tua","Tempat Makan yang Cocok untuk Pertemuan Organisasi","Gerai Kuliner dengan Konsep Ramah Lingkungan","Pengurangan Sampah Plastik di Kedai Makanan dan Minuman","Pengalaman Pelanggan terhadap Layanan Pesan Antar","Menu Sarapan dan Kopi untuk Memulai Hari di Kota Malang","Tempat Makan yang Buka hingga Larut dan Kebutuhan Mahasiswa","Menilai Tempat Nongkrong dari Harga, Rasa, dan Kenyamanan"],
+};
+const ideaPrompts = {
+"What's ON":["Telusuri kegiatan atau fenomena ini dari sisi informasi publik, manfaat, dan pengalaman peserta.", "Buat artikel yang mengenalkan konteks, pihak yang terlibat, detail pelaksanaan, serta dampak atau nilai kegiatan bagi pembaca.", "Apa fakta dan detail yang sudah dikonfirmasi? Siapa penyelenggara atau pihak terkait? Apa manfaat atau dampaknya?"],
+"Pop-Culture":["Bahas fenomena budaya populer ini dengan melihat konteks, pelaku, dan respons audiens, bukan hanya ikut mengulang tren.", "Uraikan latar belakang fenomena, alasan menarik perhatian, contoh yang bisa diamati, serta pengaruhnya terhadap kebiasaan atau percakapan anak muda.", "Dari mana fenomena ini berasal? Siapa yang terlibat? Bagaimana respons audiens dan apa konteks yang perlu diperiksa?"],
+"Life Hacks & Rutinitas":["Gali solusi yang realistis dan bisa diterapkan mahasiswa, sertai pengalaman nyata serta rujukan yang relevan.", "Susun pembahasan dari masalah sehari-hari, strategi yang dicoba, langkah praktis, sampai batasan atau kondisi ketika tips tersebut cocok digunakan.", "Masalah apa yang ingin diatasi? Strategi apa yang benar-benar dicoba? Apa bukti, pengalaman, atau sumber pendukungnya?"],
+"Mojok Kampus":["Angkat pengalaman mahasiswa secara kritis dan berimbang, dengan memperhatikan beragam sudut pandang di lingkungan kampus.", "Jelaskan situasi, kebiasaan atau persoalan yang terjadi, suara mahasiswa dan pihak terkait, serta konteks yang membantu pembaca memahami persoalan.", "Siapa yang mengalami atau terdampak? Apa penyebab dan konteksnya? Sudut pandang lain apa yang perlu dimintai keterangan?"],
+"Nongkrong dan Kuliner":["Lakukan observasi langsung dan cek informasi praktis seperti lokasi, harga, fasilitas, rasa, serta pengalaman pengunjung.", "Perkenalkan tempat atau kuliner, keunikan dan kisaran harga, suasana atau proses usaha, lalu lengkapi dengan pengalaman pengunjung dan informasi terverifikasi.", "Apa yang membedakan tempat atau menu ini? Berapa harga terkini? Apa kata pengunjung dan pengelola?"],
+};
+
+const ideaBank = Object.fromEntries(Object.entries(ideaTitles).map(([theme,titles])=>[
+ theme,titles.map(title=>[title,...ideaPrompts[theme]])
+]));
+
+let selectedTheme="Semua tema";
+const cxId="419edb51d49cc42b5";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderTheme(theme){
+ selectedTheme=theme;
+ document.querySelectorAll("[data-theme]").forEach(x=>x.classList.toggle("active",x.dataset.theme===theme));
+ const groups=theme==="Semua tema"?Object.entries(themeData):[[theme,themeData[theme]||[]]];
+ let cards=[];
+ groups.forEach(([t,items])=>items.forEach(([title,desc,url])=>cards.push(`<article class="result"><small>${esc(t)}</small><h4>${esc(title)}</h4><p>${esc(desc)}</p><a href="${url}" target="_blank" rel="noopener">TELUSURI REFERENSI ↗</a></article>`)));
+ $("results").innerHTML=cards.join("");
+}
+function addCSE(){
+ if(!cxId)return;
+ $("webSearch").style.display="block";
+ $("cseResults").innerHTML='<div class="gcse-search"></div>';
+ if(document.getElementById("cseScript"))document.getElementById("cseScript").remove();
+ const s=document.createElement("script");s.id="cseScript";s.async=true;s.src="https://cse.google.com/cse.js?cx="+encodeURIComponent(cxId);document.body.appendChild(s);
+}
+function runSearch(){
+ const q=$("q").value.trim();
+ if(!q){renderTheme(selectedTheme);return;}
+ const themeHint=selectedTheme==="Semua tema"?"":selectedTheme+" ";
+ const query=themeHint+q;
+ const urls={
+ web:"https://www.google.com/search?q="+encodeURIComponent(query),
+ news:"https://www.google.com/search?tbm=nws&q="+encodeURIComponent(query),
+ academic:"https://scholar.google.com/scholar?q="+encodeURIComponent(query),
+ data:"https://www.google.com/search?q="+encodeURIComponent(query+" data statistik laporan")
+ };
+ const type=$("sourceType").value, scope=$("scope").value;
+ let extra=scope==="trusted"?" site:antaranews.com OR site:kompas.com OR site:theconversation.com OR site:tempo.co OR site:tirto.id":"";
+ const finalQuery=query+(type==="academic"?" jurnal penelitian":type==="news"?" berita":type==="data"?" data statistik":"")+extra;
+ const url=type==="academic"?"https://scholar.google.com/scholar?q="+encodeURIComponent(finalQuery):type==="news"?"https://www.google.com/search?tbm=nws&q="+encodeURIComponent(finalQuery):"https://www.google.com/search?q="+encodeURIComponent(finalQuery);
+ $("results").innerHTML=`<article class="result"><small>HASIL PENCARIAN WEB</small><h4>${esc(q)}</h4><p>Pencarian bertema <b>${esc(selectedTheme)}</b>. ${cxId?"Hasil web dapat dimuat pada area pencarian di bawah.":"Sambil menunggu admin mengaktifkan mesin pencari terintegrasi, berikut tautan pencarian yang relevan."}</p>${!cxId?`<a href="${url}" target="_blank" rel="noopener">BUKA PENCARIAN DI TAB BARU ↗</a>`:""}</article>`;
+ if(cxId){
+   addCSE();
+   const searchBox=document.querySelector("input.gsc-input");
+   if(searchBox){searchBox.value=q;const btn=document.querySelector("button.gsc-search-button");if(btn)btn.click();}
+   else $("cseResults").insertAdjacentHTML("afterbegin",`<p class="muted">Masukkan kata kunci "${esc(q)}" pada kotak pencarian di bawah untuk melihat hasil di halaman ini.</p>`);
+ } else {
+   $("webSearch").style.display="none";
+ }
+}
+document.querySelectorAll("[data-theme]").forEach(b=>b.addEventListener("click",()=>{renderTheme(b.dataset.theme);$("q").value="";}));
+$("searchBtn").addEventListener("click",runSearch);
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter")runSearch()});
+addCSE();
+$("copyNotes").onclick=()=>{const text=$("notesText").value;if(navigator.clipboard&&text)navigator.clipboard.writeText(text).then(()=>alert("Catatan disalin."));else alert("Belum ada catatan untuk disalin.");};
+
+let lastIdea = null;
+function generateIdea(){
+ const chosen=$("ideaTheme").value;
+ const pools=chosen==="random"?Object.entries(ideaBank):[[chosen,ideaBank[chosen]]];
+ const flat=pools.flatMap(([theme,items])=>items.map(item=>({theme,item})));
+ let choices=flat.filter(x=>x!==lastIdea);
+ if(!choices.length)choices=flat;
+ const pick=choices[Math.floor(Math.random()*choices.length)];
+ lastIdea=pick;
+ $("ideaCategory").textContent=pick.theme;
+ $("ideaTitle").textContent=pick.item[0];
+ $("ideaAngle").textContent=pick.item[1];
+ $("ideaDescription").textContent=pick.item[2];
+ $("ideaQuestions").textContent=pick.item[3];
+ $("ideaResult").style.display="block";
+}
+function ideaText(){
+ return "Tema: "+$("ideaCategory").textContent+"\nJudul: "+$("ideaTitle").textContent+"\nAngle: "+$("ideaAngle").textContent+"\nGambaran isi: "+$("ideaDescription").textContent+"\nYang perlu digali: "+$("ideaQuestions").textContent;
+}
+$("generateIdea").addEventListener("click",generateIdea);
+$("anotherIdea").addEventListener("click",generateIdea);
+$("copyIdea").addEventListener("click",()=>{
+ const value=ideaText();
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value).then(()=>alert("Ide artikel berhasil disalin!")).catch(()=>alert(value));}
+ else {const area=document.createElement("textarea");area.value=value;document.body.appendChild(area);area.select();try{document.execCommand("copy");alert("Ide artikel berhasil disalin!");}catch(e){alert(value);}area.remove();}
+});
+
+renderTheme("Semua tema");
+</script>
+</body></html>
